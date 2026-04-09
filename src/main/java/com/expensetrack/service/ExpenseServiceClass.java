@@ -62,6 +62,13 @@ public class ExpenseServiceClass implements ExpenseServiceDAO {
 	}
 
 	@Override
+	public ExpenseResponseDTO findById(int expId) {
+		Expense exp = repo.findById(expId)
+				.orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Expense data not found"));
+		return mapToDTO(exp);
+	}
+	
+	@Override
 	public void deleteExpense(int expId) {
 		repo.deleteById(expId);
 	}
@@ -82,9 +89,11 @@ public class ExpenseServiceClass implements ExpenseServiceDAO {
 		expDTO.setAmount(exp.getAmount());
 		expDTO.setDate(exp.getDate());
 		expDTO.setExpId(exp.getExpId());
-		expDTO.setName(exp.getExpName());
+		expDTO.setExpName(exp.getExpName());
 		expDTO.setDescription(exp.getDescription());
 		return expDTO;
 	}
+
+	
 
 }

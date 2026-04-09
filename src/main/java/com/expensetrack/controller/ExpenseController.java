@@ -39,6 +39,11 @@ public class ExpenseController {
 		return service.updateExp(expId, dto);
 	}
 	
+	@GetMapping("/findbyid")
+	public ExpenseResponseDTO getById(@RequestParam int expId) {
+		return service.findById(expId);
+	}
+	
 	@GetMapping("/findall")
 	public List<ExpenseResponseDTO> findAll(@RequestParam int uId){
 		return service.findByUId(uId);	

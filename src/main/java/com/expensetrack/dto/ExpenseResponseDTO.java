@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public class ExpenseResponseDTO {
 	private int expId;
-	private String name;
+	private String expName;
 	private double amount;
 	private String description; 
 	private LocalDate date;
@@ -16,11 +16,12 @@ public class ExpenseResponseDTO {
 	public void setExpId(int expId) {
 		this.expId = expId;
 	}
-	public String getName() {
-		return name;
+
+	public String getExpName() {
+		return expName;
 	}
-	public void setName(String name) {
-		this.name = name;
+	public void setExpName(String expName) {
+		this.expName = expName;
 	}
 	public double getAmount() {
 		return amount;
